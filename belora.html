@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Belora — Hair · Beauty · Stylists</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3dfdb;--app:#fbf1ee;--card:#fff9f7;--chip:#f1dcd8;--ink:#4a2b30;--muted:#9a7c80;--rose:#8a4f58;--deep:#6b3640;--line:#ecd5d0;--on:#fff;
+box-sizing:border-box}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1012;--app:#251619;--card:#2f1d21;--chip:#3b262a;--ink:#f6e6e2;--muted:#b99a9e;--rose:#d49aa3;--deep:#e8b9c0;--line:#442d32;--on:#2a1519}}
+:root[data-theme="dark"]{--bg:#1b1012;--app:#251619;--card:#2f1d21;--chip:#3b262a;--ink:#f6e6e2;--muted:#b99a9e;--rose:#d49aa3;--deep:#e8b9c0;--line:#442d32;--on:#2a1519}
+*,*::before,*::after{box-sizing:inherit;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Jost,system-ui,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+.app{max-width:480px;min-height:100vh;margin:0 auto;background:var(--app);padding-top:env(safe-area-inset-top,0px);padding-bottom:calc(76px + env(safe-area-inset-bottom,0px));position:relative}
+.serif{font-family:"Cormorant Garamond",Georgia,serif}
+header{display:flex;align-items:center;justify-content:space-between;padding:14px 18px 6px}
+.word{font-family:"Cormorant Garamond",Georgia,serif;font-size:26px;letter-spacing:.22em;color:var(--rose);font-weight:600}
+.word i{font-style:normal;font-size:12px;vertical-align:super;margin-left:2px}
+.ibtn{width:40px;height:40px;border-radius:50%;background:var(--chip);display:grid;place-items:center;position:relative;font-size:18px}
+.badge{position:absolute;top:-2px;right:-2px;background:var(--rose);color:var(--on);font-size:11px;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center;padding:0 4px}
+.view{display:none;padding:8px 18px 20px}.view.on{display:block}
+h2{font-family:"Cormorant Garamond",Georgia,serif;font-size:26px;margin:0 0 12px;font-weight:600}
+.row{display:flex;align-items:center;justify-content:space-between;margin:22px 0 10px}
+.row h3{margin:0;font-size:18px;font-weight:600}.row a,.row button{color:var(--muted);font-size:14px}
+.search{width:100%;padding:13px 16px;border-radius:14px;border:0;background:var(--chip);color:var(--ink);font:inherit;margin:6px 0 14px}
+.search::placeholder{color:var(--muted)}
+.hero{border-radius:22px;padding:26px 22px;min-height:200px;display:flex;flex-direction:column;justify-content:flex-end;gap:12px;color:#fff;background:radial-gradient(circle at 80% 20%,#e9b9a8 0,transparent 45%),linear-gradient(150deg,#b9737c,#6b3640)}
+.hero{position:relative;overflow:hidden}.hero svg{position:absolute;right:0;bottom:0;height:100%;width:62%}.hero h1,.hero .pill{position:relative;z-index:1}.im svg{width:74%;height:74%}.im img{width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block}.av{overflow:hidden}.av svg{width:100%;height:100%}.hero h1{font-family:"Cormorant Garamond",Georgia,serif;font-size:30px;line-height:1.1;margin:0;font-weight:500;max-width:220px}
+.pill{align-self:flex-start;background:#fbeee9;color:var(--deep);padding:9px 18px;border-radius:999px;font-weight:500;font-size:14px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.tile{background:var(--chip);border-radius:18px;padding:16px 6px;text-align:center;font-size:13px}
+.tile b{display:block;font-size:24px;margin-bottom:4px;font-weight:400}
+.scroll{display:flex;gap:10px;overflow-x:auto;margin:0 -18px;padding:0 18px 4px;scrollbar-width:none}
+.scroll::-webkit-scrollbar{display:none}
+.look{flex:0 0 118px}.look .im{height:130px;border-radius:16px;display:grid;place-items:center;font-size:38px}
+.look b{display:block;margin-top:6px;font-weight:500}.look small,.sm{color:var(--muted);font-size:12.5px}
+.chips{display:flex;gap:8px;overflow-x:auto;margin:0 -18px 14px;padding:0 18px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;padding:8px 16px;border-radius:999px;background:var(--chip);font-size:14px}
+.chip.on{background:var(--rose);color:var(--on)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.prod{background:var(--card);border-radius:18px;padding:8px 8px 12px;border:1px solid var(--line);position:relative}
+.prod .im{height:110px;border-radius:12px;display:grid;place-items:center;font-size:42px}
+.prod b{display:block;font-weight:500;margin-top:8px;font-size:14.5px}
+.prod .pr{display:flex;align-items:center;justify-content:space-between;margin-top:6px}
+.prod .pr span{font-weight:600;font-size:13.5px}
+.add{width:32px;height:32px;border-radius:50%;background:var(--rose);color:var(--on)}
+.heart{position:absolute;top:14px;right:14px;width:30px;height:30px;border-radius:50%;background:rgba(255,249,247,.85);color:#8a4f58;font-size:16px}
+.heart.on{color:#d3455b}
+.list{display:grid;gap:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;display:flex;gap:12px;align-items:center}
+.av{flex:0 0 62px;height:62px;border-radius:50%;display:grid;place-items:center;font-family:"Cormorant Garamond",serif;font-size:26px;color:#fff;background:linear-gradient(135deg,#c98a92,#6b3640)}
+.card .t{flex:1;min-width:0}.card .t b{display:block;font-weight:600}
+.card .go{background:var(--rose);color:var(--on);padding:8px 14px;border-radius:999px;font-size:13px}
+.vid .im{flex:0 0 96px;height:72px;border-radius:14px;display:grid;place-items:center;font-size:28px}
+.promo{margin-top:20px;border-radius:20px;padding:18px;background:linear-gradient(120deg,var(--chip),#e8bfb8);color:#4a2b30}
+.promo b{display:block;font-size:17px}
+.quote{text-align:center;font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:22px;color:var(--rose);margin:26px 0 4px}
+.menu button{display:flex;width:100%;justify-content:space-between;padding:14px 4px;border-bottom:1px solid var(--line);text-align:left}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;display:grid;grid-template-columns:repeat(5,1fr);background:var(--card);border-top:1px solid var(--line);padding:8px 4px calc(8px + env(safe-area-inset-bottom,0px));z-index:10}
+nav a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--muted);text-decoration:none}
+nav a span{font-size:20px;filter:grayscale(1);opacity:.7}
+nav a.on{color:var(--rose);font-weight:600}nav a.on span{filter:none;opacity:1}
+.sheet{position:fixed;inset:0;background:rgba(40,16,20,.5);display:none;z-index:30;align-items:flex-end;justify-content:center}
+.sheet.on{display:flex}
+.panel{width:100%;max-width:480px;background:var(--app);border-radius:24px 24px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom,0px));max-height:80vh;overflow:auto}
+.line{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.main{display:block;width:100%;text-align:center;background:var(--rose);color:var(--on);padding:14px;border-radius:14px;font-weight:500;margin-top:14px;text-decoration:none}
+@media (prefers-reduced-motion:no-preference){.view.on{animation:f .25s ease}@keyframes f{from{opacity:0}to{opacity:1}}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div class="word">BELORA<i>✦</i></div>
+  <button class="ibtn" id="cartBtn" aria-label="Savat">🛍<span class="badge" id="cnt" hidden>0</span></button>
+</header>
+
+<section class="view" id="v-home">
+  <input class="search" id="hsearch" placeholder="Nima izlaysiz?" aria-label="Qidirish">
+  <div class="hero"><svg viewBox="0 0 120 200" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><path d="M0 200Q10 150 70 140Q120 150 125 200z" fill="#f2c7b5"/><rect x="58" y="110" width="22" height="40" fill="#e8b8a4"/><path d="M50 120Q40 160 55 190" stroke="#5a2f22" stroke-width="16" fill="none" stroke-linecap="round"/><ellipse cx="72" cy="80" rx="42" ry="52" fill="#5a2f22"/><path d="M95 55L125 38V76zM95 55L65 38V76z" fill="#fbeee9"/><circle cx="95" cy="55" r="7" fill="#f2d7cf"/></svg><h1>Yangi soch turmaklari uchun ilhom ol</h1><a class="pill" href="#videos">Koʻrish →</a></div>
+  <div class="tiles">
+    <a class="tile" href="#videos"><b>▶</b>Video darslar</a>
+    <a class="tile" href="#shop"><b>🛍</b>Mahsulotlar</a>
+    <a class="tile" href="#stylists"><b>💇‍♀️</b>Stilistlar</a>
+  </div>
+  <div class="row"><h3>Mashhur turmaklar</h3><a href="#videos">Barchasi →</a></div>
+  <div class="scroll" id="looks"></div>
+  <div class="row"><h3>Siz uchun tanlov</h3><a href="#shop">Barchasi →</a></div>
+  <div class="grid" id="pick"></div>
+  <div class="promo"><b>Birinchi buyurtmangizga 10% chegirma</b><span class="sm" style="color:#7a5258">Goʻzallik sayohatingiz biz bilan boshlansin</span></div>
+  <p class="quote">Sening soching, sening uslubing!</p>
+</section>
+
+<section class="view" id="v-videos">
+  <h2>Video darslar</h2>
+  <div class="list" id="vids"></div>
+</section>
+
+<section class="view" id="v-shop">
+  <h2>Mahsulotlar</h2>
+  <input class="search" id="q" placeholder="Mahsulot qidirish…" aria-label="Mahsulot qidirish">
+  <div class="chips" id="cats"></div>
+  <div class="grid" id="prods"></div>
+  <p class="sm" id="none" hidden>Hech narsa topilmadi. Boshqa soʻz bilan urinib koʻring.</p>
+</section>
+
+<section class="view" id="v-stylists">
+  <div class="row" style="margin-top:0"><h2 style="margin:0">Stilistlar</h2><span class="chip">📍 Toshkent</span></div>
+  <div class="chips" id="scats"></div>
+  <div class="list" id="sty"></div>
+  <div class="promo"><b>Oʻzingizga qulay vaqtda uchrashuvga yoziling</b><a class="pill" style="display:inline-block;margin-top:10px;background:var(--rose);color:var(--on)" href="https://t.me/" target="_blank" rel="noopener">Yozilish →</a></div>
+</section>
+
+<section class="view" id="v-profile">
+  <div class="card"><div class="av" id="me"></div><div class="t"><b>Ezoza</b><span class="sm">Premium foydalanuvchi</span></div></div>
+  <div class="tiles">
+    <div class="tile"><b>🧾</b>Buyurtmalar</div>
+    <div class="tile"><b>♥</b>Sevimlilar <span id="favn"></span></div>
+    <div class="tile"><b>🏷</b>Chegirmalar</div>
+  </div>
+  <div class="menu" style="margin-top:14px">
+    <button>Mening maʼlumotlarim <span>›</span></button>
+    <button>Yetkazib berish manzillarim <span>›</span></button>
+    <button>Toʻlov usullari <span>›</span></button>
+    <button>Bildirishnomalar <span>›</span></button>
+    <button>Yordam va qoʻllab-quvvatlash <span>›</span></button>
+    <button>Sozlamalar <span>›</span></button>
+  </div>
+  <p class="quote">Goʻzallik — bu oʻziga gʻamxoʻrlik ♡</p>
+</section>
+</div>
+
+<nav id="nav">
+  <a href="#home" data-v="home"><span>🏠</span>Bosh sahifa</a>
+  <a href="#videos" data-v="videos"><span>▶️</span>Video darslar</a>
+  <a href="#shop" data-v="shop"><span>🛍</span>Doʻkon</a>
+  <a href="#stylists" data-v="stylists"><span>💇‍♀️</span>Stilistlar</a>
+  <a href="#profile" data-v="profile"><span>👤</span>Profil</a>
+</nav>
+
+<div class="sheet" id="sheet"><div class="panel"><div class="row" style="margin-top:0"><h2 style="margin:0">Savat</h2><button id="close">Yopish ✕</button></div><div id="items"></div><a class="main" href="https://t.me/" target="_blank" rel="noopener">Buyurtma berish</a></div></div>
+
+<script>
+const BRAND="Belora";
+const tint=["linear-gradient(135deg,#f3cfc6,#d9a0a4)","linear-gradient(135deg,#f6e0d6,#e2b8ae)","linear-gradient(135deg,#ead0d6,#c58f9a)","linear-gradient(135deg,#f1d9c8,#d4a58f)"];
+const P=[
+{n:"Dyson Airwrap",d:"Soch toʻlqini va buklamalar uchun",p:4999000,c:"Soch asboblari",e:"💨"},
+{n:"Soch uchun lokon",d:"Keramik qoplama, 25 mm",p:699000,c:"Soch asboblari",e:"🪄"},
+{n:"Soch choʻtkasi",d:"Yumshoq tuklar, professional",p:399000,c:"Aksessuarlar",e:"🪮"},
+{n:"Soch rezinkalari",d:"Toʻplam (5 dona)",p:99000,c:"Aksessuarlar",e:"🎀"},
+{n:"Soch uchun serum",d:"Yaltiroq va silliq soch",p:189000,c:"Parvarish",e:"🧴"},
+{n:"Soch niqobi",d:"Chuqur namlantiruvchi",p:149000,c:"Parvarish",e:"🫙"},
+{n:"Soch qisqichlari",d:"Oltin rangli, 4 dona",p:79000,c:"Aksessuarlar",e:"✨"},
+{n:"Lab balzami",d:"Tungi parvarish uchun",p:129000,c:"Makiyaj",e:"💄"}];
+const SV=b=>`<svg viewBox="0 0 100 100" aria-hidden="true">${b}</svg>`,SH='<path d="M14 100Q16 80 50 76Q84 80 86 100z" fill="#f2c7b5"/><rect x="43" y="62" width="14" height="20" fill="#f2c7b5"/>';
+const ART={
+"💨":SV('<rect x="39" y="34" width="22" height="58" rx="11" fill="#8a4f58"/><rect x="34" y="8" width="32" height="30" rx="15" fill="#d9a45b"/><path d="M42 16h16M42 23h16M42 30h16" stroke="#fbeee9" stroke-width="2.5" stroke-linecap="round"/><circle cx="50" cy="70" r="4" fill="#fbeee9"/>'),
+"🪄":SV('<g transform="rotate(35 50 50)"><rect x="43" y="6" width="14" height="62" rx="7" fill="#3b2024"/><rect x="41" y="58" width="18" height="36" rx="9" fill="#b9737c"/><rect x="57" y="20" width="6" height="36" rx="3" fill="#6b3640"/></g>'),
+"🪮":SV('<ellipse cx="50" cy="36" rx="22" ry="28" fill="#3b2024"/><path d="M34 22h32M32 32h36M32 42h36M34 52h32" stroke="#e9b9a8" stroke-width="3" stroke-dasharray="1 5" stroke-linecap="round"/><rect x="43" y="62" width="14" height="32" rx="7" fill="#b9737c"/>'),
+"🎀":SV('<circle cx="40" cy="58" r="22" stroke="#3b2024" stroke-width="14" fill="none"/><circle cx="62" cy="40" r="19" stroke="#e3b79a" stroke-width="12" fill="none"/>'),
+"🧴":SV('<rect x="34" y="38" width="32" height="54" rx="8" fill="#f6d3c9" stroke="#c98a92" stroke-width="2"/><rect x="44" y="26" width="12" height="14" fill="#d9a45b"/><rect x="42" y="8" width="16" height="20" rx="8" fill="#6b3640"/><rect x="40" y="56" width="20" height="16" rx="3" fill="#fbeee9"/>'),
+"🫙":SV('<rect x="22" y="30" width="56" height="16" rx="6" fill="#8a4f58"/><rect x="24" y="44" width="52" height="42" rx="9" fill="#f6d3c9" stroke="#c98a92" stroke-width="2"/><rect x="34" y="58" width="32" height="14" rx="4" fill="#fbeee9"/>'),
+"✨":SV('<g transform="rotate(-20 50 50)"><rect x="16" y="32" width="68" height="14" rx="7" fill="#d9a45b"/><rect x="20" y="52" width="60" height="14" rx="7" fill="#e8c07f"/><path d="M24 46v6M34 46v6M44 46v6M54 46v6M64 46v6M74 46v6" stroke="#a9762f" stroke-width="3" stroke-linecap="round"/></g><path d="M82 10l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#fbeee9"/>'),
+"💄":SV('<path d="M38 42V20Q50 8 62 20v22z" fill="#e0707c"/><rect x="36" y="40" width="28" height="10" fill="#d9a45b"/><rect x="36" y="50" width="28" height="42" rx="5" fill="#8a4f58"/>'),
+bow:SV(SH+'<ellipse cx="50" cy="42" rx="28" ry="32" fill="#7a4630"/><path d="M44 70Q36 86 46 98" stroke="#7a4630" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M62 18L78 8V28zM62 18L46 8V28z" fill="#fbeee9"/><circle cx="62" cy="18" r="4.5" fill="#f2d7cf"/>'),
+wave:SV(SH+'<path d="M30 14C14 34 44 46 28 64S40 86 30 98M70 14C86 34 56 46 72 64S60 86 70 98" stroke="#8b5a3c" stroke-width="11" fill="none" stroke-linecap="round"/><ellipse cx="50" cy="34" rx="24" ry="22" fill="#8b5a3c"/>'),
+bun:SV(SH+'<circle cx="50" cy="16" r="14" fill="#2c1a1e"/><ellipse cx="50" cy="46" rx="26" ry="28" fill="#2c1a1e"/><path d="M38 26Q50 20 62 26" stroke="#5a3a40" stroke-width="3" fill="none"/>'),
+beach:SV(SH+'<path d="M32 14C16 32 46 44 30 62S42 84 32 98M68 14C84 32 54 44 70 62S58 84 68 98" stroke="#c98f62" stroke-width="11" fill="none" stroke-linecap="round"/><ellipse cx="50" cy="34" rx="24" ry="22" fill="#c98f62"/>'),
+bride:SV(SH+'<circle cx="50" cy="20" r="13" fill="#a0623d"/><ellipse cx="50" cy="46" rx="25" ry="26" fill="#a0623d"/><path d="M22 24Q50 0 78 24L90 98Q50 84 10 98z" fill="#fff" opacity=".55"/><path d="M36 20l4-6 4 6 4-8 4 8 4-6 4 6" stroke="#d9a45b" stroke-width="2" fill="none"/>')
+};
+const NM={"💨":"airwrap","🪄":"lokon","🪮":"brush","🎀":"scrunchie","🧴":"serum","🫙":"mask","✨":"clips","💄":"lip",bow:"bow",wave:"wave",bun:"bun",beach:"beach",bride:"bride"};
+// Rasm: img/<nom>.jpg bor bo'lsa shu chiqadi, yo'q bo'lsa chizma qoladi
+const art=k=>`<img class="ph" data-k="${k}" src="img/${NM[k]}.jpg" alt="" loading="lazy">`;
+addEventListener("error",e=>{const t=e.target;if(t.tagName==="IMG"&&t.dataset.k)t.outerHTML=ART[t.dataset.k]},true);
+const face=n=>{const h=["#3b2024","#7a4630","#2c1a1e","#a0623d"][n.charCodeAt(0)%4];return `<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" fill="#ecc3ba"/><path d="M6 64Q8 46 32 44Q56 46 58 64z" fill="#4a2b30"/><rect x="28" y="38" width="8" height="10" fill="#f2c7b5"/><ellipse cx="32" cy="28" rx="18" ry="21" fill="${h}"/><ellipse cx="32" cy="29" rx="11" ry="13" fill="#f6d2c2"/><path d="M20 25Q32 8 44 25Q32 17 20 25z" fill="${h}"/><circle cx="27.5" cy="29" r="1.3" fill="#3b2024"/><circle cx="36.5" cy="29" r="1.3" fill="#3b2024"/><path d="M28.5 35q3.5 2.5 7 0" stroke="#b9565f" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>`};
+const L=[{n:"Maktab uchun",v:"5 ta video",e:"bow"},{n:"Kechki tadbir",v:"8 ta video",e:"wave"},{n:"Oddiy kun",v:"6 ta video",e:"bun"},{n:"Toʻy turmagi",v:"4 ta video",e:"bride"}];
+const S=[
+{n:"Diyora S.",r:"Professional stilist",s:4.9,k:132,d:"1.2",p:200000,c:"Soch turmagi"},
+{n:"Munisa T.",r:"Stilist va kolorist",s:4.8,k:98,d:"2.5",p:250000,c:"Boʻyoq"},
+{n:"Zarina A.",r:"Professional stilist",s:4.7,k:76,d:"3.1",p:180000,c:"Uslub"},
+{n:"Sevinch R.",r:"Stilist",s:4.9,k:54,d:"4.2",p:220000,c:"Soch turmagi"}];
+const $=s=>document.querySelector(s),fmt=n=>n.toLocaleString("ru-RU").replace(/\u00a0/g," ")+" soʻm";
+let cart={},fav=new Set(),cat="Barchasi",scat="Barchasi";
+const prodHTML=(x,i)=>`<div class="prod"><div class="im" style="background:${tint[i%4]}">${art(x.e)}</div><button class="heart ${fav.has(i)?"on":""}" data-h="${i}" aria-label="Sevimli">${fav.has(i)?"♥":"♡"}</button><b>${x.n}</b><span class="sm">${x.d}</span><div class="pr"><span>${fmt(x.p)}</span><button class="add" data-a="${i}" aria-label="Savatga">+</button></div></div>`;
+function renderShop(){const q=$("#q").value.trim().toLowerCase();
+ const r=P.map((x,i)=>[x,i]).filter(([x])=>(cat==="Barchasi"||x.c===cat)&&(x.n+x.d).toLowerCase().includes(q));
+ $("#prods").innerHTML=r.map(([x,i])=>prodHTML(x,i)).join("");$("#none").hidden=r.length>0;}
+function chips(el,list,cur,key){$(el).innerHTML=list.map(c=>`<button class="chip ${c===cur?"on":""}" data-${key}="${c}">${c}</button>`).join("");}
+function renderSty(){chips("#scats",["Barchasi","Soch turmagi","Boʻyoq","Uslub"],scat,"s");
+ $("#sty").innerHTML=S.filter(x=>scat==="Barchasi"||x.c===scat).map(x=>`<div class="card"><div class="av">${face(x.n)}</div><div class="t"><b>${x.n} <span style="color:var(--rose)">✔</span></b><span class="sm">${x.r}</span><br><span class="sm">★ ${x.s} (${x.k} ta sharh) · ${x.d} km</span><br><b style="font-size:14px">${fmt(x.p)}</b></div><a class="go" href="https://t.me/" target="_blank" rel="noopener">Yozilish</a></div>`).join("");}
+function renderCart(){const ids=Object.keys(cart),n=ids.reduce((a,i)=>a+cart[i],0);
+ $("#cnt").hidden=!n;$("#cnt").textContent=n;
+ let t=0;$("#items").innerHTML=ids.length?ids.map(i=>{t+=P[i].p*cart[i];return `<div class="line"><span>${P[i].n} × ${cart[i]}</span><span>${fmt(P[i].p*cart[i])}</span></div>`}).join("")+`<div class="line"><b>Jami</b><b>${fmt(t)}</b></div>`:`<p class="sm">Savat boʻsh. Doʻkondan mahsulot qoʻshing.</p>`;
+ $("#favn").textContent=fav.size?`(${fav.size})`:"";}
+function route(){const v=(location.hash||"#home").slice(1),ok=["home","videos","shop","stylists","profile"].includes(v)?v:"home";
+ document.querySelectorAll(".view").forEach(e=>e.classList.toggle("on",e.id==="v-"+ok));
+ document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.dataset.v===ok));scrollTo(0,0);}
+$("#looks").innerHTML=L.map((x,i)=>`<a class="look" href="#videos"><div class="im" style="background:${tint[i%4]}">${art(x.e)}</div><b>${x.n}</b><small>${x.v}</small></a>`).join("");
+$("#pick").innerHTML=[4,7].map(i=>prodHTML(P[i],i)).join("");
+$("#vids").innerHTML=L.concat([{n:"Kundalik tabiiy toʻlqin",v:"3 ta video",e:"beach"}]).map((x,i)=>`<div class="card vid"><div class="im" style="background:${tint[i%4]}">${art(x.e)}</div><div class="t"><b>${x.n}</b><span class="sm">${x.v}</span></div><span style="color:var(--rose);font-size:22px">▶</span></div>`).join("");
+chips("#cats",["Barchasi","Soch asboblari","Aksessuarlar","Parvarish","Makiyaj"],cat,"c");
+document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;
+ if(t.dataset.c){cat=t.dataset.c;chips("#cats",["Barchasi","Soch asboblari","Aksessuarlar","Parvarish","Makiyaj"],cat,"c");renderShop();}
+ if(t.dataset.s){scat=t.dataset.s;renderSty();}
+ if(t.dataset.a){cart[t.dataset.a]=(cart[t.dataset.a]||0)+1;renderCart();t.textContent="✓";setTimeout(()=>t.textContent="+",700);}
+ if(t.dataset.h){const i=+t.dataset.h;fav.has(i)?fav.delete(i):fav.add(i);renderShop();$("#pick").innerHTML=[4,7].map(k=>prodHTML(P[k],k)).join("");renderCart();}
+ if(t.id==="cartBtn")$("#sheet").classList.add("on");if(t.id==="close")$("#sheet").classList.remove("on");});
+$("#sheet").addEventListener("click",e=>{if(e.target.id==="sheet")$("#sheet").classList.remove("on")});
+$("#q").addEventListener("input",renderShop);
+$("#hsearch").addEventListener("keydown",e=>{if(e.key==="Enter"){$("#q").value=e.target.value;renderShop();location.hash="#shop";}});
+addEventListener("hashchange",route);
+document.title=BRAND+" — Hair · Beauty · Stylists";
+$("#me").innerHTML=face("Ezoza");renderShop();renderSty();renderCart();route();
+</script>
+</body>
+</html>
